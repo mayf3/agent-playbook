@@ -1,0 +1,54 @@
+{
+  "tasks": {
+    "edit-title-before": {
+      "goal": "Rename a note without changing its body (old save path).",
+      "topics": ["editor", "legacy-save"],
+      "checks": ["title-updated", "body-unchanged"],
+      "requires_review": true
+    },
+    "edit-title": {
+      "goal": "Rename a note without changing its body.",
+      "topics": ["editor", "save"],
+      "checks": ["title-updated", "body-unchanged"],
+      "requires_review": true
+    },
+    "count-words": {
+      "goal": "Return a word count for the current note.",
+      "topics": ["counter"],
+      "checks": ["count-correct"],
+      "requires_review": false
+    }
+  },
+  "topics": {
+    "scope": {
+      "needs": [],
+      "actor": "human",
+      "prompt": "Identify the note and the exact revision to use.",
+      "rules": {"note.scope": "one-revision"}
+    },
+    "editor": {
+      "needs": ["scope"],
+      "actor": "joint",
+      "prompt": "Agree on a new title and which fields must survive.",
+      "rules": {"title-edit.body": "keep"}
+    },
+    "legacy-save": {
+      "needs": ["scope"],
+      "actor": "agent",
+      "prompt": "Recreate the note from the submitted title.",
+      "rules": {"title-edit.body": "reset"}
+    },
+    "save": {
+      "needs": ["scope"],
+      "actor": "agent",
+      "prompt": "Patch the title only and compare the saved body with the original.",
+      "rules": {"title-edit.body": "keep"}
+    },
+    "counter": {
+      "needs": ["scope"],
+      "actor": "agent",
+      "prompt": "Count whitespace-separated words in the body. Leave the note unchanged.",
+      "rules": {"count.body": "read-only"}
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "task": "edit-title-before",
+  "plan": "cdf5a04b4de598b398787624b41d18eb002d334ee9748f561b5c6929c5836583",
+  "artifact": "note-v7",
+  "checks": {
+    "title-updated": {
+      "artifact": "note-v7",
+      "passed": true
+    },
+    "body-unchanged": {
+      "artifact": "note-v7",
+      "passed": true
+    }
+  },
+  "review": "note-v7",
+  "approval": "note-v7"
+}
